@@ -1,22 +1,20 @@
-/** @format */
+const prompt = require("prompt-sync")();
 
 let taskNames = [];
 let taskDurations = [];
 
-taskNames.push("Review Pull Requests");
-taskDurations.push(1.5);
+let repeat;
 
-taskNames.push("Write Documentation");
-taskDurations.push(4);
+do{
 
-taskNames.push("Fix Database Bug");
-taskDurations.push(0.75);
+let name = prompt("Enter a task name: ");
+let duration = prompt("Enter the estimated time in hours: ");
 
-taskNames.push("Client Meeting Prep");
-taskDurations.push(2);
+taskNames.push(name);
+taskDurations.push(duration);
 
-taskNames.push("Deploy New Feature");
-taskDurations.push(3.5);
+repeat = prompt("Do you want to add another task? (yes/no): ").toLowerCase();
+} while (repeat === "yes");  
 
 console.table(taskNames);
 console.table(taskDurations);
